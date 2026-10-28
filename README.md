@@ -79,6 +79,16 @@ Each pattern was tested with a main test plus a rank-based backup test (α = 0.0
 
 Full analysis: [`notebooks/04_hypothesis_testing.ipynb`](notebooks/04_hypothesis_testing.ipynb)
 
+## SQL Analysis
+
+The same data was loaded into a SQLite database and queried with SQL (`SELECT`, `GROUP BY`, `CASE`, `HAVING`, CTEs, window functions and `JOIN`).
+
+- **SQL reproduces the earlier stages exactly:** the cleaning (649 → 634) and every Stage 3 group average, checked automatically against pandas.
+- **MS has about twice the share of students with a past failure** (21% vs 11%). Since failures are the strongest factor, this may explain part of the school gap.
+- **Students who took both subjects score about 1.2 points higher in Portuguese** than in maths (12.8 vs 11.6), and the two grades are fairly strongly linked (r ≈ 0.57). The maths dataset has no student ID, so students were matched on 13 personal columns, which is not perfect.
+
+Full analysis: [`notebooks/05_sql_analysis.ipynb`](notebooks/05_sql_analysis.ipynb)
+
 ## Dataset Source
 
 
@@ -95,5 +105,5 @@ Licence: CC BY 4.0
 - [x] Stage 2: Data cleaning (649 → 634 students)
 - [x] Stage 3: Exploratory data analysis
 - [x] Stage 4: Statistical hypothesis testing
-- [ ] Stage 5: SQL analysis
+- [x] Stage 5: SQL analysis
 - [ ] Stage 6: Machine learning
