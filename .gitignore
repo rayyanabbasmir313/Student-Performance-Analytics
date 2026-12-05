@@ -14,3 +14,8 @@ data/processed/
 
 # Personal practice notebooks
 practice/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
